@@ -2,6 +2,8 @@
 
 For **TP-6716** pip-audit dev retest (PA-1 / PA-2), see [RETEST-TP-6716.md](./RETEST-TP-6716.md).
 
+For **TP-6723** pip-audit dedup/OSV severity retest (OSV-1), use branch **`TP-6723`** and [RETEST-TP-6723.md](./RETEST-TP-6723.md).
+
 Every finding in this repository was planted deliberately and counted. The counts
 are properties of the code, not of any tool. A leaf that reports a different number
 is a scoring defect.
