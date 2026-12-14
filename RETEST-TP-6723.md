@@ -53,10 +53,15 @@ Evidence keys to compare: pip-audit finding rows; `sca.known_cve_count`, `sca.cr
 
 ---
 
-## Local reference (optional)
+## Local reference (this branch)
 
 ```bash
 pip-audit -r requirements.txt
+python3 -m pytest tests/test_tp6723_osv1_oracle.py -q
 ```
 
-Report lines can exceed distinct advisories (pip-audit 2.10.1 duplication); the platform should store **2** findings after the fix.
+Fixtures under `fixtures/tp6723_osv1/` mirror a dev run (4 raw pip-audit rows, 2 distinct advisories, OSV severities). Run the oracle tests without pytest:
+
+```bash
+python3 -c "import tests.test_tp6723_osv1_oracle as t; t.test_osv1_raw_pip_audit_has_duplicate_rows(); t.test_osv1_two_distinct_advisories_per_certifi(); t.test_osv1_osv_fixture_severities_match_jira(); print('OK')"
+```

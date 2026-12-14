@@ -1,15 +1,16 @@
-# ORACLE FIXTURE — exactly ONE vulnerable DIRECT dependency, with exactly one
-# published advisory at the time of writing (2026-09-25).
+# ORACLE FIXTURE (branch TP-6723 / OSV-1) — ONE vulnerable DIRECT dependency.
 #
-#   certifi 2023.7.22 -> PYSEC-2024-230 / CVE-2024-39689
+#   certifi 2023.7.22 -> PYSEC-2024-230 (OSV: LOW) and PYSEC-2026-4320 (OSV: CRITICAL)
 #
-# certifi has NO dependencies of its own, so there is no transitive noise:
-# the resolved tree is one package, one advisory.
+# pip-audit 2.10.1 may emit FOUR vuln rows (duplicate descriptions per advisory).
+# After platform fix TP-6723 / PR #1275 the scan must store TWO findings, not four.
+#
+# certifi has NO dependencies of its own, so there is no transitive noise.
 #
 # Do NOT replace this with `requests==2.19.1` or similar. An old `requests`
 # drags in vulnerable urllib3 and idna, and the resolved count becomes ~36
 # advisories across 4 packages — which makes the oracle unusable.
 #
-# Advisory counts drift as new CVEs are published. The STABLE oracle value is
-# "1 vulnerable direct dependency". Treat the advisory count as advisory.
+# The STABLE oracle value is "1 vulnerable direct package"; distinct advisories
+# can change as CVEs are published — re-measure with pip-audit when it matters.
 certifi==2023.7.22
