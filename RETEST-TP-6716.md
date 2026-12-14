@@ -10,12 +10,13 @@ This repository is the **PA-1 / PA-2** fixture (same role as `saravananpmp/orc-k
 
 ---
 
-## PA-1 (positive) — branch `main`
+## PA-1 (positive) — branch `orc-known-findings`
 
 | Field | Value |
 |--------|--------|
+| Repository | `automationqa-testing/TP-6716` |
 | Root dependency file | `requirements.txt` pins `certifi==2023.7.22` |
-| Steps | Scan `main`, open the pip-audit task |
+| Steps | Scan branch `orc-known-findings`, open the pip-audit task |
 | **PASS** | Task **completed**, **packages audited = 1**, **vulnerable packages = 1** (certifi 2023.7.22) |
 | **FAIL** | Task failed, or 0 packages audited, or 0 vulnerable packages |
 
@@ -46,9 +47,10 @@ pytest -q
 pip-audit -r requirements.txt
 ```
 
-Create/publish the PA-2 branch (after your first commit on `main`):
+Create/publish the PA-2 branch (from `orc-known-findings`):
 
 ```bash
+git checkout orc-known-findings
 git checkout -b pa-2-no-requirements-or-lock
 git rm requirements.txt
 git commit -m "PA-2: remove requirements.txt for pip-audit skip test"
