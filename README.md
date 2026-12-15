@@ -11,9 +11,9 @@ For **TP-6723** pip-audit dedup/OSV severity retest (OSV-1), use branch **`TP-67
 |------|--------|
 | Repository | `automationqa-testing/TP-6716` |
 | Branch | **`TP-6723`** |
-| Root deps | `requirements.txt` → `certifi==2023.7.22` only |
-| pip-audit raw report | Often **4** vuln rows (pip-audit 2.10.1 duplicates) |
-| Correct platform storage after fix | **2** findings: PYSEC-2024-230 (low), PYSEC-2026-4320 (critical) |
+| Root deps | `requirements.txt` → certifi, wheel, idna, dnspython (pinned vulnerable versions) |
+| pip-audit distinct advisory ids | **8** (measured pip-audit 2.10.1, 2026-12-15); **13** raw rows (dupes) |
+| certifi subset (OSV-1) | **2** findings after fix: PYSEC-2024-230 (low), PYSEC-2026-4320 (critical) |
 
 See [RETEST-TP-6723.md](./RETEST-TP-6723.md) for PASS/FAIL and evidence keys.
 
