@@ -1,14 +1,11 @@
 [project]
 name = "test-project"
 version = "1.0.0"
-description = "TDL-51 Scenario 4 — mixed normal and unusual [project].dependencies (no root requirements or lock files)."
+description = "TDL-51 Scenario 5 — unresolvable declared dependency (no root requirements or lock files)."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "certifi==2023.7.22",
-    "-e .",
-    "charset-normalizer @ https://files.pythonhosted.org/packages/py3/c/charset_normalizer/charset_normalizer-3.3.2-py3-none-any.whl",
-    "example-local @ file:./app",
+    "nonexistent-package-xyz-987654==1.0.0",
 ]
 
 [project.optional-dependencies]
