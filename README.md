@@ -2,6 +2,19 @@
 
 For **TP-6716** pip-audit dev retest (PA-1 / PA-2), see [RETEST-TP-6716.md](./RETEST-TP-6716.md).
 
+For **TDL-51** pip-audit **pyproject-only** declared deps retest, use branch **`TDL-51`** and [RETEST-TDL-51.md](./RETEST-TDL-51.md).
+
+### Branch `TDL-51` — what to scan
+
+| Item | Value |
+|------|--------|
+| Repository | `automationqa-testing/TP-6716` |
+| Branch | **`TDL-51`** |
+| Root deps | **`pyproject.toml`** → `[project].dependencies` = `certifi==2023.7.22` only |
+| No root file | `requirements.txt`, any lock file (see retest doc) |
+
+See [RETEST-TDL-51.md](./RETEST-TDL-51.md) for PASS/FAIL and artifact keys.
+
 Every finding in this repository was planted deliberately and counted. The counts
 are properties of the code, not of any tool. A leaf that reports a different number
 is a scoring defect.

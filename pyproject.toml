@@ -1,9 +1,14 @@
 [project]
 name = "orc-known-findings"
 version = "1.0.0"
-description = "QA oracle fixture with deliberately planted findings (pip-audit TP-6716 retest on requirements.txt)."
+description = "QA oracle — TDL-51 retest: runtime deps only in pyproject.toml (no requirements or lock at repo root)."
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    # ORACLE — one vulnerable direct dependency (same pin as TP-6716 PA-1 / TP-6723).
+    # See RETEST-TDL-51.md. Do NOT add a root requirements.txt or lock file on this branch.
+    "certifi==2023.7.22",
+]
 
 [project.optional-dependencies]
 dev = [
