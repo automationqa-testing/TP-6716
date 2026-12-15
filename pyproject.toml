@@ -1,10 +1,10 @@
 [project]
 name = "test-project"
 version = "1.0.0"
-description = "TDL-51 Scenario 2 — empty [project].dependencies (pyproject-only; no root requirements or lock files)."
+description = "TDL-51 Scenario 3A — dynamic [project].dependencies (no static dependencies list; no root requirements or lock files)."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 dev = [
