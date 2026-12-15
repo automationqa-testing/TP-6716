@@ -1,12 +1,13 @@
 [project]
 name = "test-project"
 version = "1.0.0"
-description = "TDL-51 Scenario 6 — requirements.txt must win over pyproject dependencies (no lock file)."
+description = "TDL-51 Scenario 3B — Poetry-only dependencies (no [project].dependencies; no root requirements or lock files)."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-    "certifi==2023.7.22",
-]
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+requests = "2.31.0"
 
 [project.optional-dependencies]
 dev = [
