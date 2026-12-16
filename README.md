@@ -2,6 +2,20 @@
 
 For **TP-6716** pip-audit dev retest (PA-1 / PA-2), see [RETEST-TP-6716.md](./RETEST-TP-6716.md).
 
+For **TDL-86** gitleaks hardcoded-secret count retest (B9), use branch **`TDL-86`** and [RETEST-TDL-86.md](./RETEST-TDL-86.md).
+
+### Branch `TDL-86` — what to scan
+
+| Item | Value |
+|------|--------|
+| Repository | `automationqa-testing/TP-6716` |
+| Branch | **`TDL-86`** |
+| gitleaks oracle file | `app/config.py` — **11** distinct secrets, **4** `RuleID` kinds (worker config after TP-6680) |
+| Pre-fix buggy metric | **4** (distinct rule ids, not secrets) |
+| Do **not** add | `.gitleaks.toml` at repo root (worker supplies `--config`) |
+
+See [RETEST-TDL-86.md](./RETEST-TDL-86.md) for PASS/FAIL and evidence keys.
+
 Every finding in this repository was planted deliberately and counted. The counts
 are properties of the code, not of any tool. A leaf that reports a different number
 is a scoring defect.
