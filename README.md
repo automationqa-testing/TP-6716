@@ -2,6 +2,19 @@
 
 For **TP-6716** pip-audit dev retest (PA-1 / PA-2), see [RETEST-TP-6716.md](./RETEST-TP-6716.md).
 
+For **TDL-109** coverage-py `python -m pip` egress retest (TDL-71 benchmark issue #1), use branch **`TDL-109`** and [RETEST-TDL-109.md](./RETEST-TDL-109.md).
+
+### Branch `TDL-109` — what to scan
+
+| Item | Value |
+|------|--------|
+| QA playbook repo | `automationqa-testing/TP-6716` — branch **`TDL-109`** (this document) |
+| **Whitebox scan target** | **`prajithtestable/networkx-testable-r3`** — **default branch** on **dev** (v1.0.82+) |
+| Tool under test | **coverage-py** (dependency install via **`python -m pip install`**) |
+| Do **not** use | Bench workaround **`--fix-pip-egress`** |
+
+See [RETEST-TDL-109.md](./RETEST-TDL-109.md) for PASS/FAIL and evidence.
+
 Every finding in this repository was planted deliberately and counted. The counts
 are properties of the code, not of any tool. A leaf that reports a different number
 is a scoring defect.
