@@ -2,3 +2,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+
+# Gitleaks JSON reports embed literal secrets; committing them inflates HEAD scans.
+fixtures/tdl86/gitleaks_head_probe.json
+fixtures/tdl86/**/*gitleaks*.json
+!fixtures/tdl86/probe/oracle_manifest.json

@@ -12,8 +12,10 @@ For **TDL-86** gitleaks hardcoded-secret count retest (B9), use branch **`TDL-86
 | Repository | `automationqa-testing/TP-6716` |
 | Branch | **`TDL-86`** |
 | gitleaks oracle file | `app/config.py` — **11** distinct secrets, **4** `RuleID` kinds (worker config after TP-6680) |
+| PR #1304 acceptance | `fixtures/tdl86/acceptance/` — six HEAD scenarios (+ **7** net distinct vs oracle alone → **18** repo-wide) |
+| Git history (TDL-85) | Pre-oracle commits; see [fixtures/tdl85/RETEST-TDL-85.md](./fixtures/tdl85/RETEST-TDL-85.md) |
 | Pre-fix buggy metric | **4** (distinct rule ids, not secrets) |
-| Do **not** add | `.gitleaks.toml` at repo root (worker supplies `--config`) |
+| Do **not** add | `.gitleaks.toml` at repo root; do **not** commit gitleaks JSON under `fixtures/` |
 
 See [RETEST-TDL-86.md](./RETEST-TDL-86.md) for PASS/FAIL and evidence keys.
 
