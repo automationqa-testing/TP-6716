@@ -1,0 +1,4 @@
+# TDL-86 phase-one oracle — one distinct secret (duplicated), plus non-counting placeholders.
+db_password: Qa9vTr4mLp2x
+password: ${DB_PASSWORD}
+api_password: changeme

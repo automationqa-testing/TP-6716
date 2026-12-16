@@ -3,7 +3,6 @@ __pycache__/
 .ruff_cache/
 .venv/
 
-# Gitleaks JSON reports embed literal secrets; committing them inflates HEAD scans.
+# TDL-86 — never commit gitleaks report copies (embed secrets and inflate scans)
 fixtures/tdl86/gitleaks_head_probe.json
-fixtures/tdl86/**/*gitleaks*.json
-!fixtures/tdl86/probe/oracle_manifest.json
+fixtures/**/gitleaks*.json

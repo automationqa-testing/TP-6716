@@ -1,3 +1,0 @@
-# PR #1304 — duplicate secret (same value as duplicate-secret/.env) → 1 distinct secret.
-database:
-  app_dup_password: orch-pr1304-dup-shared-secret-99
