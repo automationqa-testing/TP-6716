@@ -1,3 +1,4 @@
 db_password: Qa9vTr4mLp2x
 password: ${DB_PASSWORD}
 api_password: changeme
+api_password: Zk7wNe3sBq8d
