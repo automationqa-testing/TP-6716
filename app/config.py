@@ -1,4 +1,4 @@
-# TDL-86 branch: no planted secrets here — gitleaks oracle is root `.env` + `config.yml` (see RETEST-TDL-86.md).
+# Gitleaks oracle for TDL-86 step 6/7 is only root .env and config.yml — no secrets in this file.
 
 DATABASE_HOST = "localhost"
 DATABASE_PORT = 5432

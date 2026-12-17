@@ -3,6 +3,3 @@ __pycache__/
 .ruff_cache/
 .venv/
 
-# TDL-86 — never commit gitleaks report copies (embed secrets and inflate scans)
-fixtures/tdl86/gitleaks_head_probe.json
-fixtures/**/gitleaks*.json

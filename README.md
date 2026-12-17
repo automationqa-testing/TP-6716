@@ -3,20 +3,7 @@
 
 For **TP-6716** pip-audit dev retest (PA-1 / PA-2), see [RETEST-TP-6716.md](./RETEST-TP-6716.md).
 
-For **TDL-86** gitleaks hardcoded-secret retest (B9 / PR #1304 on dev build `dff2a21ea`), use branch **`TDL-86`** and [RETEST-TDL-86.md](./RETEST-TDL-86.md).
-
-### Branch `TDL-86` — what to scan
-
-| Item | Value |
-|------|--------|
-| Repository | `automationqa-testing/TP-6716` |
-| Branch | **`TDL-86`** |
-| Phase-one oracle | Root `.env` + `config.yml` — **one** distinct secret (`Qa9vTr4mLp2x`), duplicated; placeholders must not count |
-| Phase-two | Add `config-second-secret.yml` from `scan-phase-two/` — **two** distinct secrets |
-| Gate row | **Security Testing → Secret Detection → Hardcoded Secret Detection** (expect **50** then **0**) |
-| Do **not** add | `.gitleaks.toml` at repo root; do **not** commit `gitleaks*.json` under `fixtures/` |
-
-See [RETEST-TDL-86.md](./RETEST-TDL-86.md) for steps and expected scores.
+For **TDL-86** gitleaks gate retest (B9), use branches **`TDL-86-step6`** then **`TDL-86-step7`** and [TDL-86-SCAN.md](./TDL-86-SCAN.md) (expected gate scores **50** then **0** on dev).
 
 Every finding in this repository was planted deliberately and counted. The counts
 are properties of the code, not of any tool. A leaf that reports a different number
