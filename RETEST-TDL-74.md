@@ -6,10 +6,20 @@ Jira: [TDL-74](https://testable.atlassian.net/browse/TDL-74) (related: TDL-47)
 
 **Fix on dev (per Jira, 17 Dec 2026):** Build `2e2cdf3f4`, includes PR #1396. **Retest with a new scan** — old scan results do not change.
 
-**Repository for this branch:** `automationqa-testing/TP-6716`  
-**Branch:** `TDL-74`
+**Repository:** `automationqa-testing/TP-6716`
 
-**Fixture content:** Matches commit `42e7bd9` on [`automationqa-testing/tdl-74-false-scores-test`](https://github.com/automationqa-testing/tdl-74-false-scores-test) branch `tdl-74-false-scores-test` (`python/`, `src/`, `infra/`). Case-level notes are in [README.md](./README.md) on this branch.
+## Which branch to scan
+
+You **cannot** cover every Jira step with branch **`TDL-74` alone**. Use one branch per scenario:
+
+| Jira step / fix | Branch | Fixture difference |
+|-----------------|--------|--------------------|
+| **1** — IaC present, no CIS check applies (fix **B**) | **`TDL-74`** | `infra/main.tf` + `infra/k8s.yaml`, multi-language `python/` + `src/` |
+| **2** — checkov **skipped**, kics **completed** (fix **D**) | **`TDL-74-step2-iac-leaf`** | **`infra/k8s.yaml` only** (no Terraform) |
+| **3** — multi-language; one presidio / semgrep-pii lane **fails** (fix **C**) | **`TDL-74-step3-failed-lane`** | Extra clean Python/TS sources; **platform must inject a single-lane failure** (per upstream commit `534e335`) |
+| Fix **A** — semgrep-pii, nothing scanned (not in the 17 Dec three bullets) | **`TDL-74-step1-semgrep-pii`** | Removes PII/logging sources so semgrep-pii has no log statements to scan |
+
+Fixture lineage: [`tdl-74-false-scores-test`](https://github.com/automationqa-testing/tdl-74-false-scores-test) @ `42e7bd9`, plus matching deltas from `tdl-74-case-d-iac-leaf` / `tdl-74-case-c-failed-lane` / `tdl-74-step1-semgrep-pii`. Case notes on **`TDL-74`**: [README.md](./README.md).
 
 ---
 
@@ -39,7 +49,7 @@ Run each step on **dev** after the deploy above, with a **new** scan.
 
 **Jira status:** not yet exercised at time of comment.
 
-| Action | Scan branch **`TDL-74`** (this branch has `infra/main.tf` and `infra/k8s.yaml`). |
+| Action | Scan branch **`TDL-74-step2-iac-leaf`** (`infra/k8s.yaml` only — checkov should skip, kics completes). |
 
 **Expected:** empty IaC rows show **Not applicable**, not **Not started**.
 
@@ -51,11 +61,11 @@ Run each step on **dev** after the deploy above, with a **new** scan.
 
 **Jira status:** not yet verified at time of comment.
 
-| Action | This branch is multi-language (`python/` + `src/`) but does **not** by itself force a failed language lane. |
+| Action | Scan branch **`TDL-74-step3-failed-lane`** and **inject a single-lane failure** (presidio or semgrep-pii for one language). |
 
 **Expected when one lane fails:** compliance shows a **tool failure**, not **N/A** or **100**.
 
-**Upstream fixture note (separate repo):** commit `534e335` on `tdl-74-case-c-failed-lane` states that the platform team must **inject a single-lane failure** to verify Case C. Retest step 3 may require that injection in addition to scanning this branch.
+**Fixture note:** Sources are clean (no PII); the branch does **not** force a failed lane without platform injection (same as upstream `tdl-74-case-c-failed-lane` commit `534e335`).
 
 ---
 
