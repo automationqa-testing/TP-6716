@@ -1,1 +1,2 @@
 - 2026-11-14T13:34:09Z re-run trigger (no code change)
+- 2026-12-21T09:22:00Z TDL-74 step3 retest — branch `TDL-74-step3-failed-lane` @ presidio-python lane fail fixture (`121914a`)
