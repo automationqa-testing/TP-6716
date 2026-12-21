@@ -27,6 +27,20 @@ Fixture lineage: [`tdl-74-false-scores-test`](https://github.com/automationqa-te
 
 Run each step on **dev** after the deploy above, with a **new** scan.
 
+### Preflight (required — do not accept taxonomy if this fails)
+
+In the run JSON / Excel task sheet, **before** reviewing taxonomy:
+
+| Task | Branch `TDL-74` | Branch `TDL-74-step2-iac-leaf` |
+|------|-----------------|--------------------------------|
+| **checkov** | **completed** or **skipped** with a normal skip reason | **skipped** (e.g. no Terraform to scan) — **not** `tool_not_ready:FAILED_STARTUP_CHECK` |
+| **kics** | **completed** | **completed** |
+| **tfsec** | **completed** | **skipped** `no_iac_files` is OK (k8s-only fixture) |
+
+If **checkov** shows **`FAILED_STARTUP_CHECK`**, stop: that is a **platform/worker** issue, not a pass/fail on the fixture. Re-queue after checkov is healthy.
+
+On **`TDL-74`**, `infra/main.tf` is the upstream **minimal S3** layout (no CIS-applicable checks), with `infra/k8s.yaml` for kics.
+
 ### 1. IaC present, no CIS check applies
 
 | Action | Scan this repo, branch **`TDL-74`**. |

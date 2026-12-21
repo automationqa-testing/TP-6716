@@ -1,3 +1,7 @@
-Dummy change for a Testable test scan.
-created: 2026-12-14T02:17:02Z
-base: main ae9bc83438f8530658622296045acc9dd7a4071f
+TDL-74 whitebox retest fixture (TP-6716).
+scenario: TDL-74-step2-checkov-skipped-kics-done
+jira: TDL-74
+branch: TDL-74-step2-iac-leaf
+iac: infra/k8s.yaml only (no Terraform — checkov should skip, kics completes)
+preflight: checkov skipped with real skip reason (not FAILED_STARTUP_CHECK)
+updated: 2026-12-21
