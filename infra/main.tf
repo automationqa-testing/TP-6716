@@ -1,6 +1,4 @@
 terraform {
-  required_version = ">= 1.0"
-
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -10,16 +8,11 @@ terraform {
 }
 
 provider "aws" {
-  region = var.aws_region
+  region = "us-east-1"
 }
 
 resource "aws_s3_bucket" "app_bucket" {
-  bucket = var.bucket_name
-
-  tags = {
-    Name        = var.bucket_name
-    Environment = var.environment
-  }
+  bucket = "tdl-74-case-d-test-bucket"
 }
 
 resource "aws_s3_bucket_versioning" "app_bucket_versioning" {

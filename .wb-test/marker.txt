@@ -1,3 +1,7 @@
-Dummy change for a Testable test scan.
-created: 2026-12-14T02:17:02Z
-base: main ae9bc83438f8530658622296045acc9dd7a4071f
+TDL-74 whitebox retest fixture (TP-6716).
+scenario: TDL-74-step1-cis-na
+jira: TDL-74
+branch: TDL-74
+iac: infra/main.tf (minimal S3, no CIS checks) + infra/k8s.yaml
+preflight: checkov/kics/tfsec tasks must complete (not FAILED_STARTUP_CHECK) before accepting taxonomy CIS row
+updated: 2026-12-21
