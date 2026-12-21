@@ -16,7 +16,7 @@ You **cannot** cover every Jira step with branch **`TDL-74` alone**. Use one bra
 |-----------------|--------|--------------------|
 | **1** — IaC present, no CIS check applies (fix **B**) | **`TDL-74`** | `infra/main.tf` + `infra/k8s.yaml`, multi-language `python/` + `src/` |
 | **2** — checkov **skipped**, kics **completed** (fix **D**) | **`TDL-74-step2-iac-leaf`** | **`infra/k8s.yaml` only** (no Terraform) |
-| **3** — multi-language; one presidio / semgrep-pii lane **fails** (fix **C**) | **`TDL-74-step3-failed-lane`** | Extra clean Python/TS sources; **platform must inject a single-lane failure** (per upstream commit `534e335`) |
+| **3** — multi-language; one presidio / semgrep-pii lane **fails** (fix **C**) | **`TDL-74-step3-failed-lane`** | Clean `python/` + `src/`; **`python/_tdl74_case_c_presidio_python_lane_fail.py`** fails **presidio Python** (see [RETEST-TDL-74-STEP3.md](./RETEST-TDL-74-STEP3.md)) |
 | Fix **A** — semgrep-pii, nothing scanned (not in the 17 Dec three bullets) | **`TDL-74-step1-semgrep-pii`** | Removes PII/logging sources so semgrep-pii has no log statements to scan |
 
 Fixture lineage: [`tdl-74-false-scores-test`](https://github.com/automationqa-testing/tdl-74-false-scores-test) @ `42e7bd9`, plus matching deltas from `tdl-74-case-d-iac-leaf` / `tdl-74-case-c-failed-lane` / `tdl-74-step1-semgrep-pii`. Case notes on **`TDL-74`**: [README.md](./README.md).
@@ -75,11 +75,11 @@ On **`TDL-74`**, `infra/main.tf` is the upstream **minimal S3** layout (no CIS-a
 
 **Jira status:** not yet verified at time of comment.
 
-| Action | Scan branch **`TDL-74-step3-failed-lane`** and **inject a single-lane failure** (presidio or semgrep-pii for one language). |
+| Action | Scan branch **`TDL-74-step3-failed-lane`**. Details: [RETEST-TDL-74-STEP3.md](./RETEST-TDL-74-STEP3.md). |
 
 **Expected when one lane fails:** compliance shows a **tool failure**, not **N/A** or **100**.
 
-**Fixture note:** Sources are clean (no PII); the branch does **not** force a failed lane without platform injection (same as upstream `tdl-74-case-c-failed-lane` commit `534e335`).
+**Fixture note:** Presidio **Python** should **`failed`** on the intentional syntax-error file (PII samples removed so lanes are not semantic FAIL). If presidio still completes, use platform **single-lane injection** as fallback.
 
 ---
 

@@ -1,7 +1,8 @@
 TDL-74 whitebox retest fixture (TP-6716).
-scenario: TDL-74-step1-cis-na
+scenario: TDL-74-step3-failed-lane
 jira: TDL-74
-branch: TDL-74
-iac: infra/main.tf (minimal S3, no CIS checks) + infra/k8s.yaml
-preflight: checkov/kics/tfsec tasks must complete (not FAILED_STARTUP_CHECK) before accepting taxonomy CIS row
+branch: TDL-74-step3-failed-lane
+case: C — presidio python lane fail (python/_tdl74_case_c_presidio_python_lane_fail.py)
+iac: infra/main.tf + infra/k8s.yaml
+preflight: checkov/kics/tfsec must not be FAILED_STARTUP_CHECK before taxonomy
 updated: 2026-12-21
