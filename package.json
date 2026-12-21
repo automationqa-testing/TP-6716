@@ -1,0 +1,14 @@
+{
+  "name": "tdl-74-false-scores-test",
+  "version": "1.0.0",
+  "description": "Test repo for TDL-74 — false 100/clean scores in semgrep-pii, checkov CIS, compliance lanes and IaC leaf",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0",
+    "@types/node": "^20.11.0"
+  }
+}
